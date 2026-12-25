@@ -1,0 +1,4 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { adminBackendHeaders, adminBackendUrl, requireAdminSession } from '@/lib/admin-backend';
+export async function GET(req: NextRequest) { const denied = await requireAdminSession(req, 'settings.manage'); if (denied) return denied; const r = await fetch(adminBackendUrl('/dashboard-settings'), { headers: adminBackendHeaders(), cache: 'no-store' }); return NextResponse.json(await r.json(), { status: r.status }); }
+export async function PUT(req: NextRequest) { const denied = await requireAdminSession(req, 'settings.manage'); if (denied) return denied; const r = await fetch(adminBackendUrl('/dashboard-settings'), { method: 'PUT', headers: { ...adminBackendHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify(await req.json()) }); return NextResponse.json(await r.json(), { status: r.status }); }

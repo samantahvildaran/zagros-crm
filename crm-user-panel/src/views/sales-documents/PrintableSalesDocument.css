@@ -1,0 +1,207 @@
+/* Paper dimensions are independent of viewport, zoom and monitor density.
+   Isolated from panel theme: exported sheets are black/white regardless of dark mode. */
+.sales-document-print-container {
+  position: fixed;
+  left: -30000px;
+  top: 0;
+  --print-width: 186mm;
+  --print-height: 272mm;
+  width: var(--print-width);
+  z-index: -1;
+  pointer-events: none;
+}
+.sales-print-sheet {
+  position: relative;
+  width: var(--print-width);
+  min-height: var(--print-height);
+  display: block;
+  margin: 0;
+  padding: 18px 20px 28px;
+  box-sizing: border-box;
+  background: #fff !important;
+  color: #141414 !important;
+  font-family: "IranYekan", "Noto Sans Arabic", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  direction: rtl;
+  border: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: lining-nums;
+}
+.sales-print-sheet > *:not(.print-watermark) { position: relative; z-index: 1; }
+.sales-print-sheet .print-watermark {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-28deg);
+  color: #8a8a8a !important;
+  opacity: 0.22;
+  font-size: 96px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.sales-print-sheet *, .sales-print-sheet *::before, .sales-print-sheet *::after {
+  box-sizing: border-box;
+  color: #141414 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.sales-print-sheet .print-letterhead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  min-height: 120px;
+  direction: ltr;
+  gap: 14px;
+  padding: 4px 4px 15px;
+}
+.sales-print-sheet .print-brand { grid-column: 3; grid-row: 1; direction: rtl; display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: center; gap: 5px; text-align: center; }
+.sales-print-sheet .print-company-logo { width: 52px; height: 50px; object-fit: contain; }
+.sales-print-sheet .print-logo-placeholder {
+  display: grid; place-items: center; width: 42px; height: 41px;
+  color: #555 !important; font-size: 11px; font-weight: 600;
+  border: 1px dashed #aaa;
+}
+.sales-print-sheet .print-doc-title { grid-column: 2; grid-row: 1; direction: rtl; text-align: center; margin: 42px 0 0; font-size: 22px; font-weight: 800; }
+.sales-print-sheet .print-panel-name { grid-column: 2; grid-row: 1; direction: rtl; text-align: center; align-self: end; margin: 0 0 2px; transform: translateY(10px); font-size: 20px; line-height: 1.1; font-weight: 600; }
+.sales-print-sheet .print-document-numbers { grid-column: 1; grid-row: 1; direction: rtl; font-size: 12px; justify-self: start; text-align: right; padding-top: 25px; }
+.sales-print-sheet .print-document-numbers p { margin: 0 0 9px; display: flex; gap: 7px; white-space: nowrap; }
+.sales-print-sheet .print-document-numbers b { min-width: 43px; }
+.sales-print-sheet .print-block { border: 1px solid #111; margin-top: 4px; }
+.sales-print-sheet .print-block-title {
+  margin: 0; padding: 5px 8px; text-align: center;
+  font-size: 13px; font-weight: 800;
+  background: #cecece !important; border-bottom: 1px solid #111;
+}
+.sales-print-sheet .print-meta-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 8px 14px 9px; column-gap: 16px; row-gap: 8px;
+}
+.sales-print-sheet .print-meta-grid-primary {
+  padding-bottom: 6px;
+}
+.sales-print-sheet .print-meta-grid-secondary { padding-top: 3px; }
+.sales-print-sheet .print-meta-item { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+.sales-print-sheet .print-meta-key { flex-shrink: 0; font-weight: 700; white-space: nowrap; }
+.sales-print-sheet .print-meta-value { font-weight: 500; min-width: 0; font-size: 11px; }
+.sales-print-sheet .print-meta-key { font-size: 11px; }
+.sales-print-sheet .print-products { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 1px; font-size: 10px; }
+.sales-print-sheet .print-products th, .sales-print-sheet .print-products td {
+  border: 1px solid #171717; padding: 6px 7px;
+  text-align: center; vertical-align: middle; white-space: normal;
+}
+.sales-print-sheet .print-products thead th { background: #cecece !important; font-weight: 800; font-size: 9px; }
+.sales-print-sheet .print-products .print-row-number { width: 6%; white-space: nowrap; padding-inline: 3px; }
+.sales-print-sheet .print-products .print-product-name { text-align: right; font-size: 9px; }
+.sales-print-sheet .print-products th:nth-child(2) { width: 30%; }
+.sales-print-sheet .print-financial { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 13px; }
+.sales-print-sheet .print-totals-table { width: 100%; margin: 0; border: 1px solid #151515; }
+.sales-print-sheet .print-totals-table > div { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #151515; }
+.sales-print-sheet .print-totals-table > div:last-child { border-bottom: 0; }
+.sales-print-sheet .print-totals-table span, .sales-print-sheet .print-totals-table strong { padding: 5px 9px; font-weight: 600; }
+.sales-print-sheet .print-totals-table span { border-left: 1px solid #151515; }
+.sales-print-sheet .print-final-amount { background: #dedede !important; font-size: 13px; }
+.sales-print-sheet .print-final-amount span, .sales-print-sheet .print-final-amount strong { font-weight: 800; }
+.sales-print-sheet .print-amount-words { border: 1px solid #151515; border-top: 0; padding: 7px 9px; line-height: 1.8; }
+.sales-print-sheet .print-terms { border: 1px solid #151515; border-top: 0; padding: 7px 9px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sales-print-sheet .print-description { display: flex; flex-direction: column; align-items: stretch; margin-top: 9px; padding: 0 3px; min-height: 48px; }
+.sales-print-sheet .print-description strong { font-weight: 700; }
+.sales-print-sheet .print-description p { margin: 4px 0 0; white-space: pre-wrap; font-size: 12px; }
+.sales-print-sheet .print-signatures {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%; direction: rtl; flex-shrink: 0;
+  margin-top: 20px; padding-top: 20px; text-align: center;
+}
+.sales-print-sheet .print-signatures > div {
+  min-width: 0; padding: 0 12px; direction: rtl;
+}
+.sales-print-sheet .print-signatures strong,
+.sales-print-sheet .print-signatures span,
+.sales-print-sheet .print-signatures small { display: block; margin: 0 auto 10px; }
+.sales-print-sheet .print-signatures strong { font-size: 13px; }
+.sales-print-sheet .print-signatures span { min-height: 24px; font-size: 12px; }
+.sales-print-sheet .print-signatures small { font-size: 11px; }
+.sales-document-print-container[data-paper-size="a5"] { --print-width: 132mm; --print-height: 193mm; }
+.sales-document-print-container[data-paper-size="a5"] .sales-print-sheet { padding: 10px; font-size: 11px; line-height: 1.6; }
+.sales-document-print-container[data-paper-size="a5"] .print-letterhead { min-height: 100px; gap: 8px; padding-bottom: 10px; }
+.sales-document-print-container[data-paper-size="a5"] .print-company-logo,
+.sales-document-print-container[data-paper-size="a5"] .print-logo-placeholder { width: 39px; height: 38px; }
+.sales-document-print-container[data-paper-size="a5"] .print-company-logo { width: 39px; height: 38px; }
+.sales-document-print-container[data-paper-size="a5"] .print-doc-title { font-size: 17px; margin-top: 30px; }
+.sales-document-print-container[data-paper-size="a5"] .print-panel-name { font-size: 20px; margin-bottom: 2px; transform: translateY(8px); }
+.sales-document-print-container[data-paper-size="a5"] .print-document-numbers { font-size: 10px; padding-top: 21px; }
+.sales-document-print-container[data-paper-size="a5"] .print-block-title { font-size: 11px; }
+.sales-document-print-container[data-paper-size="a5"] .print-meta-grid { padding: 6px 8px; gap: 5px 8px; }
+.sales-document-print-container[data-paper-size="a5"] .print-products { font-size: 10px; }
+.sales-document-print-container[data-paper-size="a5"] .print-products :is(th, td) { padding: 4px 3px; }
+.sales-document-print-container[data-paper-size="a5"] .print-products .print-row-number { font-size: 9px; white-space: nowrap; }
+.sales-document-print-container[data-paper-size="a5"] [data-document-kind="reservation"] .print-products th:nth-child(2) { width: 24%; }
+.sales-document-print-container[data-paper-size="a5"] .print-products td.print-price { font-size: 9px; white-space: nowrap; }
+.sales-document-print-container[data-paper-size="a5"] .print-final-amount { font-size: 11px; }
+.sales-document-print-container[data-paper-size="a5"] .print-description { min-height: 45px; }
+.sales-document-print-container[data-paper-size="a5"] .print-description p { font-size: 10px; }
+.sales-document-print-container[data-paper-size="a5"] .print-signatures { margin-top: 10px; padding-top: 15px; }
+.sales-document-print-container[data-paper-size="a5"] .print-signatures strong { font-size: 11px; }
+.sales-document-print-container[data-paper-size="a5"] .print-signatures :is(span, small) { font-size: 10px; margin-bottom: 6px; }
+@media print {
+  /* The portal is a direct body child: remove panel layout from pagination. */
+  body:has(> .sales-document-print-container) > :not(.sales-document-print-container) { display: none !important; }
+  html:has(.sales-document-print-container), body:has(> .sales-document-print-container) {
+    margin: 0 !important; padding: 0 !important; min-width: 0 !important;
+    height: auto !important; overflow: visible !important; background: white !important;
+  }
+  body > .sales-document-print-container {
+    display: block !important; position: static !important; margin: 0 !important;
+    width: 100% !important; z-index: auto; pointer-events: auto;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+    page: sales-document;
+  }
+  /* The application theme hides body descendants when printing printableCard.
+     Explicitly restore visibility for these documents as well. */
+  body > .sales-document-print-container,
+  body > .sales-document-print-container * { visibility: visible !important; }
+  body > .sales-document-print-container .sales-print-sheet {
+    width: 100% !important; min-height: 0 !important; padding: 6mm !important;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  .sales-print-sheet :is(tr, .print-letterhead, .print-block, .print-signatures, .print-totals-table, .print-amount-words, .print-terms) { break-inside: avoid; }
+  .sales-print-sheet thead { display: table-header-group; }
+  /* Keep browser title/URL/date outside the document by removing page margins.
+     The sheet supplies its own safe inset for printers instead. */
+  @page sales-document { size: auto; margin: 0; }
+}
+/* A5 can be portrait (narrow) or landscape (short). Compact both orientations. */
+@media print and (max-width: 170mm), print and (max-height: 170mm) {
+  .sales-document-print-container .sales-print-sheet { font-size: 10.5px; line-height: 1.35; padding: 5mm !important; }
+  .sales-document-print-container .print-letterhead { min-height: 65px; gap: 8px; padding: 0 0 6px; }
+  .sales-document-print-container :is(.print-company-logo, .print-logo-placeholder) { width: 30px; height: 29px; }
+  .sales-document-print-container .print-brand { gap: 2px; }
+  .sales-document-print-container .print-doc-title { font-size: 16px; margin-top: 24px; }
+  .sales-document-print-container .print-panel-name { font-size: 20px; margin-bottom: 2px; transform: translateY(6px); }
+  .sales-document-print-container .print-document-numbers { font-size: 10px; padding-top: 21px; }
+  .sales-document-print-container .print-document-numbers p { margin-bottom: 4px; }
+  .sales-document-print-container .print-block-title { font-size: 10.5px; padding: 3px 6px; }
+  .sales-document-print-container .print-meta-grid { padding: 5px 8px; gap: 3px 8px; }
+  .sales-document-print-container .print-products { font-size: 10px; }
+  .sales-document-print-container .print-products :is(th, td) { padding: 3px; }
+  .sales-document-print-container .print-products .print-row-number { font-size: 9px; white-space: nowrap; }
+  .sales-document-print-container [data-document-kind="reservation"] .print-products th:nth-child(2) { width: 24%; }
+  .sales-document-print-container .print-products td.print-price { font-size: 9px; white-space: nowrap; }
+  .sales-document-print-container .print-financial { margin-top: 6px; }
+  .sales-document-print-container .print-totals-table :is(span, strong) { padding: 3px 6px; }
+  .sales-document-print-container .print-final-amount { font-size: 10.5px; }
+  .sales-document-print-container .print-amount-words { padding: 4px 6px; line-height: 1.4; }
+  .sales-document-print-container .print-terms { padding: 4px 6px; gap: 6px; }
+  .sales-document-print-container .print-description { min-height: 0; margin-top: 4px; }
+  .sales-document-print-container .print-description p { font-size: 10px; margin-top: 2px; }
+  .sales-document-print-container .print-signatures { margin-top: 4px; padding-top: 8px; }
+  .sales-document-print-container .print-signatures strong { font-size: 10.5px; }
+  .sales-document-print-container .print-signatures :is(strong, span, small) { margin-bottom: 3px; }
+  .sales-document-print-container .print-signatures :is(span, small) { font-size: 9.5px; }
+  .sales-document-print-container .print-signatures span { min-height: 16px; }
+}

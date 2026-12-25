@@ -1,0 +1,237 @@
+@import "tailwindcss" source(none);
+@source "../**/*.{ts,tsx}";
+
+/* next-themes از class="dark" روی html استفاده می‌کند */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Thin-B3kNNEqL.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-UltraLight-T64OGaPz.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Light-C1K6kEyq.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Regular-NJOSFezJ.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Medium-DtIGUAVZ.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-DemiBold-DOu07JpD.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Bold-DnKohisb.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Heavy-C9uu13u5.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-ExtraBlack-ChhGgIQc.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IranYekan";
+  src: url("/font/Yekan.ttf") format("ttf");
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IranYekan";
+  src: url("/font/Yekan.woff") format("woff");
+  font-style: normal;
+  font-display: swap;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+@theme {
+  --font-sans:
+    "IRANYekanXFaNum", "IranYekan", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* هویت بصری پنل مدیریت: آبی */
+@theme inline {
+  --color-brand: #2563eb;
+  --color-brand-700: #3b82f6;
+  --color-brand-800: #2563eb;
+  --color-brand-900: #1d4ed8;
+  --color-bg-brand-soft: rgba(37, 99, 235, 0.12);
+
+  --color-bg-page: #f9fafb;
+  --color-bg-panel: #ffffff;
+  --color-bg-panel-hard: #ffffff;
+  --color-bg-panel-alt: #f3f4f6;
+  --color-bg-header-alt: #f9fafb;
+
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #6b7280;
+  --color-text-subtle: #9ca3af;
+  --color-text-inverse: #ffffff;
+
+  --color-border-base: #e5e7eb;
+  --color-border-panel: #f3f4f6;
+  --color-border-row: #f3f4f6;
+
+  --color-success: #10b981;
+  --color-info: #3b82f6;
+  --color-warn: #f59e0b;
+  --color-danger: #ef4444;
+  --color-gold: #eab308;
+  --color-bg-gold-soft: rgba(234, 179, 8, 0.12);
+
+  --shadow-brand: 0 12px 30px -18px rgba(37, 99, 235, 0.45);
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #9ca3af transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #9ca3af;
+  border-radius: 999px;
+}
+
+.inverted {
+  clip-path: path(
+    "M0,0H500A50,50 0,0,1 550,50V600A50,50 0,0,1 500,650H500A50,50 0,0,0 450,700V700A50,50 0,0,1 400,750H50A50,50 0,0,1 0,700V150A50,50 0,0,1 50,100H50A50,50 0,0,0 100,50V50A50,50 0,0,1 150,0"
+  );
+  width: 550px;
+  height: 750px;
+  background-color: #000000;
+  aspect-ratio: 11 / 15;
+}
+@media (max-width: 1400px) {
+  .inverted {
+    clip-path: path(
+      "M0,0H400A50,50 0,0,1 450,50V400A50,50 0,0,1 400,450H400A50,50 0,0,0 350,500V500A50,50 0,0,1 300,550H50A50,50 0,0,1 0,500V150A50,50 0,0,1 50,100H50A50,50 0,0,0 100,50V50A50,50 0,0,1 150,0"
+    );
+    width: 450px;
+    height: 550px;
+    background-color: #000000;
+    aspect-ratio: 9 / 11;
+  }
+}
+
+:root {
+  --tooltip-bg: #fff;
+  --tooltip-border: #e5e7eb;
+  --tooltip-text: #111827;
+  --circle-text-color: #6b7280;
+}
+
+.dark {
+  --tooltip-bg: #161616;
+  --tooltip-border: rgba(30, 30, 30, 0.5);
+  --tooltip-text: #fff;
+  --circle-text-color: #9ca3af;
+
+  --color-brand: #3b82f6;
+  --color-bg-brand-soft: rgba(59, 130, 246, 0.18);
+  --color-bg-page: #0a0a0a;
+  --color-bg-panel: #161616;
+  --color-bg-panel-hard: #161616;
+  --color-bg-panel-alt: #1e1e1e;
+  --color-bg-header-alt: #161616;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #d1d5db;
+  --color-text-muted: #9ca3af;
+  --color-text-subtle: #6b7280;
+  --color-border-base: rgba(255, 255, 255, 0.08);
+  --color-border-panel: rgba(255, 255, 255, 0.06);
+  --color-border-row: rgba(255, 255, 255, 0.05);
+}
+/* globals.css */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-down 0.3s ease-out;
+}
+/* ===== نشانگر موس صحیح برای همه المان‌های کلیکی ===== */
+button:not(:disabled),
+[role="button"]:not(:disabled),
+a[href],
+summary,
+select:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}

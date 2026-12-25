@@ -1,0 +1,148 @@
+export type Segment = {
+  id: number;
+  name: string;
+  rule: string;
+  icon: string;
+  // The two rotated tiles behind the icon.
+  tile: string;
+  tileSoft: string;
+  status: "فعال" | "پیش‌نویس";
+  badge: string;
+  share: string;
+  shareText: string;
+  shareBar: string;
+  customers: string;
+  avgValue: string;
+  avgValueText: string;
+};
+
+export const SEGMENTS: Segment[] = [
+  {
+    id: 1,
+    name: "مشتریان ویژه",
+    rule: "ارزش طول عمر بیش از ۵٬۰۰۰ دلار",
+    icon: "icon-crown",
+    tile: "bg-success",
+    tileSoft: "bg-success/15",
+    status: "فعال",
+    badge: "badge-success",
+    share: "۱۱٫۶٪",
+    shareText: "u-color-color-success-600",
+    shareBar: "w-[11.6%] bg-[var(--color-success-500)]",
+    customers: "۲٬۱۴۰",
+    avgValue: "۸٬۴۲۰ دلار",
+    avgValueText: "u-color-color-success-600",
+  },
+  {
+    id: 2,
+    name: "خریداران تکراری",
+    rule: "۳ سفارش یا بیشتر در ۹۰ روز",
+    icon: "icon-repeat",
+    tile: "bg-info",
+    tileSoft: "bg-info/15",
+    status: "فعال",
+    badge: "badge-success",
+    share: "۲۶٫۱٪",
+    shareText: "u-color-color-info-600",
+    shareBar: "w-[26.1%] bg-[var(--color-info-500)]",
+    customers: "۴٬۸۱۲",
+    avgValue: "۱٬۲۴۰ دلار",
+    avgValueText: "",
+  },
+  {
+    id: 3,
+    name: "در معرض ریزش",
+    rule: "بدون خرید در ۱۲۰ روز گذشته",
+    icon: "icon-alert-triangle",
+    tile: "bg-warning",
+    tileSoft: "bg-warning/15",
+    status: "فعال",
+    badge: "badge-warning",
+    share: "۷٫۰٪",
+    shareText: "u-color-color-warning-600",
+    shareBar: "w-[7%] bg-[var(--color-warning-500)]",
+    customers: "۱٬۲۸۶",
+    avgValue: "۶۲۰ دلار",
+    avgValueText: "",
+  },
+  {
+    id: 4,
+    name: "مشتریان جدید",
+    rule: "ثبت‌نام در ۳۰ روز گذشته",
+    icon: "icon-sparkles",
+    tile: "bg-primary",
+    tileSoft: "bg-primary/15",
+    status: "فعال",
+    badge: "badge-success",
+    share: "۵٫۱٪",
+    shareText: "u-color-color-primary-600",
+    shareBar: "w-[5.1%] bg-[var(--color-primary-500)]",
+    customers: "۹۴۲",
+    avgValue: "۱۸۰ دلار",
+    avgValueText: "",
+  },
+  {
+    id: 5,
+    name: "مشترکان خبرنامه",
+    rule: "عضو بازاریابی ایمیلی",
+    icon: "icon-mail",
+    tile: "bg-gray-500",
+    tileSoft: "bg-gray-500/15",
+    status: "فعال",
+    badge: "badge-success",
+    share: "۵۰٫۰٪",
+    shareText: "u-color-text-secondary",
+    shareBar: "w-[50%] bg-[var(--color-neutral-500)]",
+    customers: "۹٬۲۰۴",
+    avgValue: "۵۴۰ دلار",
+    avgValueText: "",
+  },
+  {
+    id: 6,
+    name: "حساس به تخفیف",
+    rule: "خرید فقط با کد تخفیف",
+    icon: "icon-percent",
+    tile: "bg-accent",
+    tileSoft: "bg-accent/15",
+    status: "پیش‌نویس",
+    badge: "badge-neutral",
+    share: "۱۶٫۹٪",
+    shareText: "u-color-color-accent-600",
+    shareBar: "w-[16.9%] bg-[var(--color-accent-500)]",
+    customers: "۳٬۱۰۸",
+    avgValue: "۳۱۰ دلار",
+    avgValueText: "",
+  },
+  {
+    id: 7,
+    name: "رهاکنندگان سبد خرید",
+    rule: "رهاسازی سبد در ۱۴ روز گذشته",
+    icon: "icon-package-x",
+    tile: "bg-danger",
+    tileSoft: "bg-danger/15",
+    status: "فعال",
+    badge: "badge-success",
+    share: "۱۴٫۴٪",
+    shareText: "u-color-color-danger-600",
+    shareBar: "w-[14.4%] bg-[var(--color-danger-500)]",
+    customers: "۲٬۶۴۴",
+    avgValue: "—",
+    avgValueText: "",
+  },
+  {
+    id: 8,
+    name: "منطقه آسیا و اقیانوسیه",
+    rule: "کشور مقصد در آسیا و اقیانوسیه",
+    icon: "icon-map-pin",
+    tile: "bg-info",
+    tileSoft: "bg-info/15",
+    status: "پیش‌نویس",
+    badge: "badge-neutral",
+    share: "۸٫۸٪",
+    shareText: "u-color-color-info-600",
+    shareBar: "w-[8.8%] bg-[var(--color-info-500)]",
+    customers: "۱٬۶۲۴",
+    avgValue: "۹۶۰ دلار",
+    avgValueText: "",
+  },
+];

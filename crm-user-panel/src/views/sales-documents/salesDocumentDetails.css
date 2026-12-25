@@ -1,0 +1,68 @@
+.sales-document-page { background: var(--surface-sunken, #f5f7f7); }
+.sales-document-page .sales-document-status-badge {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media print {
+  body:has(.sales-document-page:not(.sales-document-page--formal)) * { visibility: hidden !important; }
+  .sales-document-page:not(.sales-document-page--formal), .sales-document-page:not(.sales-document-page--formal) * { visibility: visible !important; color: #172033 !important; }
+  .sales-document-page:not(.sales-document-page--formal) { position: absolute; inset: 0; width: 100%; padding: 0 !important; background: white !important; color: #172033 !important; }
+  .sales-document-page:not(.sales-document-page--formal) [data-document-control] { display: none !important; }
+  .sales-document-page:not(.sales-document-page--formal) .sales-document-hero,
+  .sales-document-page:not(.sales-document-page--formal) .sales-document-body { display: block !important; }
+  .sales-document-page:not(.sales-document-page--formal) .sales-document-hero > *,
+  .sales-document-page:not(.sales-document-page--formal) .sales-document-body > * { margin-bottom: 12px; }
+  .sales-document-page:not(.sales-document-page--formal) .overflow-x-auto { overflow: visible !important; }
+  .sales-document-page:not(.sales-document-page--formal) table { min-width: 0 !important; width: 100%; font-size: 10px; }
+  .sales-document-page:not(.sales-document-page--formal) th, .sales-document-page td { white-space: normal !important; }
+  .sales-document-page:not(.sales-document-page--formal) tr, .sales-document-page dl > div { break-inside: avoid; }
+  .sales-document-page:not(.sales-document-page--formal) thead { display: table-header-group; }
+  .sales-document-page:not(.sales-document-page--formal) .surface-card { box-shadow: none; background: white !important; border-color: #cbd5e1 !important; }
+  @page { size: auto; margin: 8mm; }
+}
+
+/* Shared details view for quote, order, reservation and product request. */
+.sales-document-page .sales-document-customer-name {
+  font-size: 19px;
+  font-weight: 450;
+  line-height: 1.65;
+  color: var(--color-default);
+}
+.sales-document-page .sales-document-print-btn {
+  min-width: 85px;
+  padding-inline: 13px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.sales-document-page .data-table :is(th, td) {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--panel-table-copy);
+}
+/* Exported A4 documents keep their independent black-on-white palette. */
+
+/* Shared status card: the same panel surface in request, quote, reservation and order. */
+.sales-document-page .sales-document-status-card {
+  background: var(--surface-raised, #fff);
+  color: var(--text-primary, #2a2d2c);
+}
+.sales-document-page .sales-document-status-last-update {
+  color: var(--text-secondary, #454b49);
+  font-weight: 600;
+}
+
+/* Fill the desktop details column down to the related customer cards. */
+@media screen and (min-width: 1280px) {
+  .sales-document-page .sales-document-body { align-items: stretch; }
+  .sales-document-page .sales-document-body > div:first-child {
+    display: flex;
+    flex-direction: column;
+  }
+  .sales-document-page .sales-document-body > div:first-child > section:first-child {
+    flex: 1;
+  }
+}

@@ -1,0 +1,804 @@
+/*
+  custom.css: the React app's own styles, on top of the template's style.css (loaded after it,
+  from main.tsx). Add new custom styles here rather than in separate files.
+
+  1. Form controls
+     - Select / MultiSelect / TagSelect (react-select, classNamePrefix "dc-select"): matches the
+       template's Choices.js fields as rendered by choices-theme.css + style.css (values measured in
+       the HTML build, light and dark). Selectors use two classes so they outrank react-select's
+       runtime base styles; the menu is portaled to <body>, hence the separate menu selectors.
+     - Flatpickr: stacking above Preline overlays, and the preset-ranges column for
+       DateRangePicker (colours in date-range-picker.css).
+  2. Error pages: the 404 / 500 animations (inline <style> blocks in tailwind/src/error-404.html
+     and error-500.html).
+  3. Kanban board: feedback for the card being dragged (kanban.js adds .is-dragging, but style.css
+     only styles it for .deal-kanban-card).
+*/
+
+/* ============================================================================================
+   1. Form controls
+   ============================================================================================ */
+
+/* ---- Select field --------------------------------------------------------- */
+/*
+   Shared panel dropdown UI.
+   This block intentionally mirrors the template's Choices.js fields:
+   37.6px control height, neutral focus border, full-width menu rows and RTL-safe
+   text/indicator layout. It is used by Select, MultiSelect, TagSelect and
+   AsyncEntitySelect across the application.
+*/
+.dc-select {
+  min-width: min(160px, 100%);
+  max-width: 100%;
+  box-sizing: border-box;
+  direction: rtl;
+}
+
+.dc-select .dc-select__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 37.6px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-color);
+  border-radius: 5px;
+  box-shadow: none;
+  cursor: pointer;
+  direction: rtl;
+  transition: border-color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+}
+
+/* The original panel does not draw a green focus ring around Choices fields. */
+.dc-select .dc-select__control--is-focused,
+.dc-select .dc-select__control--menu-is-open {
+  border-color: var(--color-border-color);
+  box-shadow: none;
+}
+
+.dc-select .dc-select__control:hover {
+  border-color: var(--color-border-color);
+}
+
+.dc-select.dc-select--invalid .dc-select__control {
+  border-color: var(--color-danger-500);
+}
+
+.dc-select .dc-select__control--is-disabled {
+  background-color: var(--surface-sunken);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Selected text/search area: always stays between the right padding and indicators. */
+.dc-select .dc-select__value-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  /* Keep the selected value visible in compact controls. width:0 made
+     narrow selects collapse their value area and show only the caret. */
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 4px 0;
+  box-sizing: border-box;
+}
+
+.dc-select .dc-select__single-value,
+.dc-select .dc-select__placeholder,
+.dc-select .dc-select__input-container {
+  grid-area: 1 / 1;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dc-select .dc-select__single-value,
+.dc-select .dc-select__placeholder {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: right;
+  line-height: 1.45;
+}
+
+.dc-select .dc-select__placeholder {
+  color: var(--text-tertiary);
+}
+
+.dc-select .dc-select__single-value {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.dc-select .dc-select__input-container {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+}
+
+/* Give the real search input space when its menu is opened. Without this,
+   react-select measures the empty input as ~2px, hiding "جستجو" in RTL grids. */
+.dc-select .dc-select__control--menu-is-open .dc-select__input-container {
+  min-width: 68px;
+  overflow: visible;
+}
+
+.dc-select .dc-select__control--menu-is-open .dc-select__input-container input::placeholder {
+  color: var(--text-tertiary);
+  opacity: 1;
+}
+
+/* Keep react-select's hidden focus input inside non-searchable controls.
+   Its default left:-100 makes the clipped RTL value area scroll on focus,
+   moving the selected label out of view in compact page-size pickers. */
+.dc-select .dc-select__value-container > input[aria-readonly="true"] {
+  left: 0;
+  grid-area: 1 / 1;
+}
+
+.dc-select .dc-select__input-container input,
+.dc-select .dc-select__input {
+  width: 100% !important;
+  min-width: 2px !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Indicators stay inside the control and can never overlap the selected text. */
+.dc-select .dc-select__indicators {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 28px;
+  margin-inline-start: 6px;
+  gap: 2px;
+  direction: rtl;
+}
+
+.dc-select .dc-select__dropdown-indicator {
+  display: block;
+  width: 0;
+  height: 0;
+  margin-inline: 5px;
+  border: 4.5px solid transparent;
+  border-top-color: var(--text-tertiary);
+  transform: translateY(2px);
+  pointer-events: none;
+}
+
+.dc-select .dc-select__control--menu-is-open .dc-select__dropdown-indicator {
+  border-top-color: transparent;
+  border-bottom-color: var(--text-tertiary);
+  transform: translateY(-2px);
+}
+
+.dc-select .dc-select__clear-indicator {
+  display: grid;
+  place-items: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 100%;
+  padding: 0;
+  color: var(--text-tertiary);
+  cursor: pointer;
+}
+
+.dc-select .dc-select__clear-indicator:hover {
+  color: var(--text-primary);
+}
+
+.dc-select .dc-select__clear-indicator svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Multi-select / tags use the same panel shell. */
+.dc-select .dc-select__value-container--is-multi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: auto;
+  gap: 4px;
+  overflow: hidden;
+  padding-block: 3px;
+}
+
+.dc-select .dc-select__multi-value {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  height: 28px;
+  margin: 0;
+  padding: 2px 6px 2px 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border-radius: 6px;
+}
+
+.dc-select .dc-select__multi-value__label {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dc-select .dc-select__multi-value__remove {
+  display: grid;
+  place-items: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 4px;
+  border-radius: 4px;
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+.dc-select .dc-select__multi-value__remove:hover {
+  opacity: 1;
+  background-color: rgb(255 255 255 / 0.2);
+}
+
+.dc-select .dc-select__multi-value__remove svg {
+  width: 10px;
+  height: 10px;
+}
+
+.dc-select.dc-select--static-tags .dc-select__multi-value {
+  padding-inline-end: 6px;
+}
+
+.dc-select.dc-select--text .dc-select__control {
+  cursor: text;
+}
+
+@layer base {
+  .dc-select__input {
+    background-color: transparent !important;
+  }
+}
+
+/* ---- Select menu (portaled) ----------------------------------------------- */
+.dc-select__menu-portal {
+  max-width: calc(100vw - 16px);
+  direction: rtl !important;
+  text-align: right !important;
+  box-sizing: border-box;
+}
+
+.dc-select__menu-portal .dc-select__menu {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 3px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--color-border-color);
+  border-radius: 5px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* No inner gutter: highlighted rows align with the panel dropdown edges. */
+@keyframes panel-dropdown-enter {
+  from { opacity: 0; translate: 0 -6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.dc-select__menu,
+.hs-dropdown.open > .hs-dropdown-menu {
+  animation: panel-dropdown-enter 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-select__menu,
+  .hs-dropdown.open > .hs-dropdown-menu { animation: none; }
+}
+
+.dc-select__menu .dc-select__menu-list {
+  max-height: 240px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.dc-select__menu .dc-select__option {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  background-color: var(--color-white);
+  border-radius: 0;
+  direction: rtl;
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .dc-select__menu .dc-select__option {
+  color: var(--color-dark);
+}
+
+.dc-select__menu .dc-select__option--is-focused,
+.dc-select__menu .dc-select__option--is-selected,
+[data-theme="dark"] .dc-select__menu .dc-select__option--is-focused,
+[data-theme="dark"] .dc-select__menu .dc-select__option--is-selected {
+  font-weight: 600;
+  color: var(--color-white);
+  background-color: var(--dc-select-option-color, var(--color-primary));
+}
+
+.dc-select__menu .dc-select__option--is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dc-select__menu .dc-select__menu-notice {
+  padding: 10px;
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+  direction: rtl;
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Native/Choices fallbacks still present in a few legacy screens. */
+html[dir="rtl"] .choices {
+  max-width: 100%;
+  direction: rtl;
+}
+
+html[dir="rtl"] .choices__inner,
+html[dir="rtl"] .choices__list--single,
+html[dir="rtl"] .choices__input {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .choices__inner {
+  padding-inline: 12px 30px !important;
+}
+
+html[dir="rtl"] select:not([multiple]) {
+  max-width: 100%;
+  min-width: 0;
+  direction: rtl;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Flatpickr ------------------------------------------------------------- */
+/* Same z-index as Preline's .hs-overlay would leave calendars under open modals. */
+.flatpickr-calendar.open {
+  z-index: 999999;
+}
+
+/* DateRangePicker presets: the preset column sits beside the calendar body. */
+.flatpickr-calendar.drp-with-presets .drp-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================================================
+   2. Error pages (404 / 500)
+   ============================================================================================ */
+@keyframes err-mesh {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(4%, -6%) scale(1.08); }
+  66% { transform: translate(-3%, 4%) scale(0.96); }
+}
+@keyframes err-glitch {
+  0%, 92%, 100% { clip-path: inset(0 0 0 0); transform: translate(0, 0); }
+  93% { clip-path: inset(10% 0 60% 0); transform: translate(-3px, 1px); }
+  94% { clip-path: inset(55% 0 15% 0); transform: translate(3px, -1px); }
+  95% { clip-path: inset(25% 0 40% 0); transform: translate(-2px, 0); }
+  96% { clip-path: inset(0 0 0 0); transform: translate(0, 0); }
+}
+@keyframes err-grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-1%, -2%); }
+  30% { transform: translate(2%, 1%); }
+  50% { transform: translate(-1%, 2%); }
+  70% { transform: translate(1%, -1%); }
+  90% { transform: translate(-2%, 1%); }
+}
+.err-mesh-1 { animation: err-mesh 16s ease-in-out infinite; }
+.err-mesh-2 { animation: err-mesh 20s ease-in-out infinite reverse; }
+.err-num { position: relative; }
+.err-num .err-glitch-layer { position: absolute; inset: 0; animation: err-glitch 6s steps(1) infinite; }
+.err-grain { animation: err-grain 1.2s steps(4) infinite; }
+
+/* ============================================================================================
+   3. Kanban board
+   ============================================================================================ */
+#kanbanBoard [draggable="true"] {
+  cursor: grab;
+}
+#kanbanBoard [draggable="true"].is-dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+
+/* ============================================================================================
+   Persian / RTL localization layer
+   ============================================================================================ */
+html[lang="fa"], html[dir="rtl"] {
+  direction: rtl;
+  font-family: "Noto Sans Arabic Variable", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01" 1;
+}
+@font-face { font-family: "IranYekan"; src: url("/font/IRANYekanXFaNum-Regular-NJOSFezJ.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IranYekan"; src: url("/font/IRANYekanXFaNum-Medium-DtIGUAVZ.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IranYekan"; src: url("/font/IRANYekanXFaNum-Bold-DnKohisb.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+html[dir="rtl"], html[dir="rtl"] body, html[dir="rtl"] button, html[dir="rtl"] input, html[dir="rtl"] textarea, html[dir="rtl"] select { font-family: "IranYekan", "Noto Sans Arabic", sans-serif; }
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  font-family: "Noto Sans Arabic Variable", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+html[dir="rtl"] body { text-align: start; }
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[data-ltr],
+html[dir="rtl"] code,
+html[dir="rtl"] pre,
+html[dir="rtl"] .font-mono { direction: ltr; text-align: left; unicode-bidi: isolate; }
+html[dir="rtl"] .icon-chevron-right,
+html[dir="rtl"] .icon-arrow-right,
+html[dir="rtl"] .icon-arrow-left,
+html[dir="rtl"] .icon-log-in,
+html[dir="rtl"] .icon-log-out,
+html[dir="rtl"] .icon-panel-left-close,
+html[dir="rtl"] .icon-panel-left-open {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+/* Mirror directional link arrows without changing the meaning of chart trends. */
+html[dir="rtl"] a .icon-arrow-up-right {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+html[dir="rtl"] .sidebar-chevron { transform: rotate(180deg); }
+html[dir="rtl"] .has-submenu.is-open > .sidebar-link .sidebar-chevron { transform: rotate(90deg); }
+html[dir="rtl"] .app-sidebar { right: 0; left: auto; border-right: 0; border-left: 1px solid var(--sidebar-border); }
+html[dir="rtl"] .app-main { margin-right: 250px; margin-left: 0; }
+html[dir="rtl"] .app-shell.is-collapsed .app-main { margin-right: 84px; margin-left: 0; }
+@media (max-width: 1023px) {
+  html[dir="rtl"] .app-sidebar { transform: translateX(100%); }
+  html[dir="rtl"] .app-sidebar.is-mobile-open { transform: translateX(0); }
+  html[dir="rtl"] .app-main,
+  html[dir="rtl"] .app-shell.is-collapsed .app-main { margin-right: 0; }
+}
+html[dir="rtl"] .flatpickr-calendar,
+html[dir="rtl"] .flatpickr-days,
+html[dir="rtl"] .flatpickr-weekdays { direction: rtl; }
+html[dir="rtl"] .flatpickr-prev-month { right: 0; left: auto; }
+html[dir="rtl"] .flatpickr-next-month { left: 0; right: auto; }
+html[dir="rtl"] .dc-select__control,
+html[dir="rtl"] .dc-select__menu { direction: rtl; text-align: right; }
+html[dir="rtl"] .apexcharts-canvas,
+html[dir="rtl"] canvas,
+html[dir="rtl"] svg { direction: ltr; }
+/* Match chart labels, numbers and tooltips to the Persian panel font. */
+html[dir="rtl"] .apexcharts-canvas,
+html[dir="rtl"] .apexcharts-svg text,
+html[dir="rtl"] .apexcharts-text,
+html[dir="rtl"] .apexcharts-legend-text,
+html[dir="rtl"] .apexcharts-tooltip,
+html[dir="rtl"] .apexcharts-tooltip *,
+html[dir="rtl"] .apexcharts-xaxistooltip,
+html[dir="rtl"] .apexcharts-xaxistooltip *,
+html[dir="rtl"] .apexcharts-yaxistooltip,
+html[dir="rtl"] .apexcharts-yaxistooltip * {
+  font-family: "IranYekan", "Noto Sans Arabic", sans-serif !important;
+}
+html[dir="rtl"] .text-left { text-align: right; }
+html[dir="rtl"] .text-right { text-align: left; }
+
+
+/* RTL-safe messages drawer */
+.chat-offcanvas { transform: translateX(100%); }
+.chat-offcanvas.is-open { transform: translateX(0); }
+html[dir="rtl"] .chat-offcanvas { transform: translateX(-100%); }
+html[dir="rtl"] .chat-offcanvas.is-open { transform: translateX(0); }
+
+/* ============================================================================================
+   RTL off-canvas / drawer direction fix
+   --------------------------------------------------------------------------------------------
+   The base template positions drawers with inset-inline-end: 0 and closes them with
+   translateX(100%). In RTL, inline-end is the LEFT edge, so +100% moves a closed drawer back
+   into the viewport. Flip the closed translation only for RTL. Open state always stays at 0.
+   ============================================================================================ */
+html[dir="rtl"] .drawer-panel:not(.is-open):not(.open) {
+  transform: translateX(-100%);
+}
+html[dir="rtl"] .drawer-panel.is-open,
+html[dir="rtl"] .drawer-panel.open {
+  transform: translateX(0);
+}
+
+/* Same logical-direction correction for the reusable UI offcanvas component. */
+html[dir="rtl"] .ui-offcanvas-panel:not(.is-open) {
+  transform: translateX(-100%);
+}
+html[dir="rtl"] .ui-offcanvas-panel.is-open {
+  transform: translateX(0);
+}
+
+/* Persian UI typography: override template font utilities while preserving icon fonts. */
+html[dir="rtl"] body,
+html[dir="rtl"] body button,
+html[dir="rtl"] body input,
+html[dir="rtl"] body textarea,
+html[dir="rtl"] body select,
+html[dir="rtl"] body h1,
+html[dir="rtl"] body h2,
+html[dir="rtl"] body h3,
+html[dir="rtl"] body h4,
+html[dir="rtl"] body h5,
+html[dir="rtl"] body h6,
+html[dir="rtl"] body p,
+html[dir="rtl"] body span,
+html[dir="rtl"] body label,
+html[dir="rtl"] body a,
+html[dir="rtl"] body li,
+html[dir="rtl"] body td,
+html[dir="rtl"] body th {
+  font-family: "IranYekan", "Noto Sans Arabic", sans-serif !important;
+}
+html[dir="rtl"] body .font-display {
+  font-family: "IranYekan", "Noto Sans Arabic", sans-serif !important;
+}
+
+
+/* ============================================================================================
+   Global panel search controls
+   ============================================================================================ */
+.panel-search,
+.panel-search * {
+  box-sizing: border-box;
+}
+.panel-search-input,
+input[type="search"],
+input[placeholder*="جستجو"],
+input[placeholder*="جستجوی"],
+input[placeholder*="Search"] {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 5px !important;
+  background: var(--surface-raised) !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+  font-size: 12.5px !important;
+  text-align: start;
+}
+.panel-search-input:focus,
+input[type="search"]:focus,
+input[placeholder*="جستجو"]:focus,
+input[placeholder*="جستجوی"]:focus,
+input[placeholder*="Search"]:focus {
+  border-color: var(--color-primary-500) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+}
+html[dir="rtl"] .panel-search-input,
+html[dir="rtl"] input[type="search"],
+html[dir="rtl"] input[placeholder*="جستجو"],
+html[dir="rtl"] input[placeholder*="جستجوی"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Numeric fields are edited directly, without browser stepper controls. */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Existing handcrafted search rows throughout the panel also inherit the same control UI. */
+.relative > i.icon-search + input,
+.relative > .icon-search + input {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 5px !important;
+  background: var(--surface-raised) !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+  font-size: 12.5px !important;
+}
+.relative > i.icon-search + input:focus,
+.relative > .icon-search + input:focus {
+  border-color: var(--color-primary-500) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
+
+/* ============================================================================================
+   Panel-wide form field label color
+   --------------------------------------------------------------------------------------------
+   Labels use #2a2d2c in the light theme and white in the dark theme.
+   The theme is set on the root html element with data-theme by LayoutSync.
+   Input values, placeholders, validation text, and required-field stars retain
+   their existing styling. Switch tracks are excluded from this rule.
+   ============================================================================================ */
+:root {
+  --panel-field-label-color: #2a2d2c;
+}
+
+:root[data-theme="dark"] {
+  --panel-field-label-color: #ffffff;
+}
+
+label:not(.toggle-switch),
+.field-label,
+.form-label,
+.input-label,
+.control-label,
+[data-field-label] {
+  color: var(--panel-field-label-color) !important;
+}
+
+/* ============================================================================================
+   Shared typography & contrast – every page, using the existing theme system
+   --------------------------------------------------------------------------------------------
+   Improve the semantic text tokens rather than darkening individual cards.
+   Do not modify muted/disabled opacity or status/badge colours: those convey state.
+   ============================================================================================ */
+:root,
+html[data-theme="light"] {
+  --text-secondary: #3e4943;
+  --text-tertiary: #2a2d2c;
+  --color-default: #2a2d2c;
+  --color-title: #27322d;
+}
+
+html[data-theme="dark"] {
+  --text-secondary: #d1dad4;
+  --text-tertiary: #b7c3bb;
+  --color-default: #c2ccd1;
+  --color-title: #eef4f0;
+}
+
+/* Base copy is slightly heavier; existing explicit font weights still take precedence. */
+body {
+  font-weight: 500;
+}
+
+:where(.u-color-text-tertiary, .u-color-text-secondary, .text-tertiary, .text-secondary,
+  .u-background-surface-sunken_color-text-tertiary, .u-background-surface-raised_color-text-tertiary,
+  .u-font-size-12px_color-text-tertiary, .u-font-size-13px_color-text-tertiary) {
+  font-weight: 300;
+}
+
+/* Readable, theme-aware CTA on customer statistics cards. */
+.customer-stat-view {
+  color: var(--color-primary-700);
+}
+html[data-theme="dark"] .customer-stat-view {
+  color: var(--color-primary-300);
+}
+
+/* Error pages have their own dark canvas in BOTH themes. Their artwork and text
+   must not rely on a negative z-index behind a light application body. */
+.error-page {
+  isolation: isolate;
+  background-color: #101a18;
+  color: #edf5f0;
+}
+.error-page .err-primary-action,
+.error-page .err-primary-action:hover {
+  background-color: #f1f7f3 !important;
+  color: #152920 !important;
+}
+.error-page .err-secondary-action {
+  color: #e7f0ea !important;
+  border-color: rgb(255 255 255 / 0.28);
+}
+.error-page .err-secondary-action:hover {
+  background-color: rgb(255 255 255 / 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-page .err-mesh-1,
+  .error-page .err-mesh-2,
+  .error-page .err-grain,
+  .error-page .err-glitch-layer {
+    animation: none;
+  }
+}
+
+/* Readable tabular typography: regular application tables, without changing
+   A4 exports, interactive calendars, badges or state-specific colors. */
+:root, html[data-theme="light"] {
+  --panel-table-copy: #0f0f0f;
+}
+html[data-theme="dark"] {
+  --panel-table-copy: #e9f0ed;
+}
+:is(.data-table, .surface-card table:not(.print-products)) :is(th, td) {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--panel-table-copy);
+}
+
+:is(.data-table, .surface-card table:not(.print-products)) .text-\[10\.5px\] {
+  font-size: 10.5px;
+  font-weight: 300;
+  float: right;
+}
+
+/* Shared panel table headers. Calendar grids and approved print sheets keep
+   their own styling; the green treatment belongs to screen tables only. */
+@media screen {
+  table:not(.print-products):not(.sales-print-sheet table):not(.fc table) > thead > tr > :is(th, td) {
+    background-color: #187e64 !important;
+    color: #fff !important;
+  }
+}
+
+/* Header menus must sit above page-level sticky filters (z-index: 30),
+   while the sidebar (40) and modal layers retain their existing priority. */
+.app-header { z-index: 35; }
+
+.ai-markdown { max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+.ai-markdown pre { background: var(--surface-sunken, #f4f5f7); direction: ltr; text-align: left; }
+.ai-markdown code { border-radius: .35rem; background: color-mix(in srgb, var(--surface-sunken, #f4f5f7) 85%, #000 15%); padding: .1rem .3rem; font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+.ai-markdown pre code { background: transparent; padding: 0; }
+.ai-markdown a { color: var(--color-primary-700); text-decoration: underline; overflow-wrap: anywhere; }
+.ai-chat-scroll-region { max-height: calc(100svh - 245px); overflow-y: scroll !important; scrollbar-gutter: stable; overscroll-behavior: contain; }
+@media (max-width: 1279px) { .ai-chat-scroll-region { max-height: calc(100svh - 285px); } }

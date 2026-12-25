@@ -1,0 +1,110 @@
+/* Customer forms: the same responsive percentage control for create, quick-add, and edit. */
+.purchase-likelihood-gauge {
+  width: 100%;
+  max-width: 520px;
+  direction: rtl;
+}
+.purchase-likelihood-gauge__heading {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.purchase-likelihood-gauge__heading b { font-weight: 700; }
+.purchase-likelihood-gauge__body {
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  background: var(--surface-sunken);
+  padding: 10px 14px 13px;
+}
+.purchase-likelihood-gauge__meter {
+  position: relative;
+  width: 220px;
+  height: 125px;
+  max-width: 100%;
+  margin: auto;
+}
+.purchase-likelihood-gauge__meter svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.purchase-likelihood-gauge__track { stroke: var(--border-strong); }
+.purchase-likelihood-gauge__fill {
+  transition: stroke-dasharray 120ms ease, stroke 120ms ease;
+}
+.purchase-likelihood-gauge__readout {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+  color: var(--purchase-likelihood-accent);
+}
+.purchase-likelihood-gauge__readout strong {
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.purchase-likelihood-gauge__readout span {
+  font-size: 11px;
+  font-weight: 650;
+}
+.purchase-likelihood-gauge__slider {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 1px 0 0;
+  padding: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.purchase-likelihood-gauge__slider::-webkit-slider-runnable-track {
+  height: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  background: linear-gradient(to right, var(--purchase-likelihood-accent) 0%, var(--purchase-likelihood-accent) var(--purchase-likelihood-value), var(--surface-base) var(--purchase-likelihood-value), var(--surface-base) 100%);
+}
+.purchase-likelihood-gauge__slider::-moz-range-track {
+  height: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  background: var(--surface-base);
+}
+.purchase-likelihood-gauge__slider::-moz-range-progress {
+  height: 12px;
+  border-radius: 100px;
+  background: var(--purchase-likelihood-accent);
+}
+.purchase-likelihood-gauge__slider::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -4px;
+  border: 2px solid var(--surface-sunken);
+  border-radius: 50%;
+  background: var(--purchase-likelihood-accent);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.purchase-likelihood-gauge__slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--surface-sunken);
+  border-radius: 50%;
+  background: var(--purchase-likelihood-accent);
+}
+.purchase-likelihood-gauge__slider:focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: 5px; border-radius: 10px; }
+.purchase-likelihood-gauge__slider:disabled { opacity: 0.5; cursor: not-allowed; }
+.purchase-likelihood-gauge--invalid .purchase-likelihood-gauge__body { border-color: var(--color-danger-500); }
+@media (prefers-reduced-motion: reduce) {
+  .purchase-likelihood-gauge__fill { transition: none; }
+}

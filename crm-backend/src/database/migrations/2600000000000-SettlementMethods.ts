@@ -1,0 +1,2 @@
+import { MigrationInterface, QueryRunner } from 'typeorm';
+export class SettlementMethods2600000000000 implements MigrationInterface { name='SettlementMethods2600000000000'; async up(q:QueryRunner){await q.query(`ALTER TABLE "dashboard_settings" ADD COLUMN IF NOT EXISTS "settlementMethods" jsonb NOT NULL DEFAULT '[{"value":"cash","label":"نقدی"},{"value":"check","label":"چکی"},{"value":"credit","label":"اعتباری"}]'::jsonb`)} async down(q:QueryRunner){await q.query(`ALTER TABLE "dashboard_settings" DROP COLUMN IF EXISTS "settlementMethods"`)} }
